@@ -1,32 +1,41 @@
-import React, { useState } from "react";
+import React, { Component } from "react";
 
-function App() {
-  // Initialize count state to 0
-  const [count, setCount] = useState(0);
+class App extends Component {
+  // Initialize state
+  constructor(props) {
+    super(props);
+    this.state = {
+      count: 0,
+    };
+  }
 
   // Function to increment count
-  const handleIncrement = () => {
-    setCount(count + 1);
+  handleIncrement = () => {
+    this.setState({ count: this.state.count + 1 });
   };
 
   // Function to decrement count
-  const handleDecrement = () => {
-    setCount(count - 1);
+  handleDecrement = () => {
+    this.setState({ count: this.state.count - 1 });
   };
 
-  return (
-    <div style={styles.container}>
-      <h1>Count: {count}</h1>
-      <div>
-        <button style={styles.button} onClick={handleIncrement}>
-          Increment
-        </button>
-        <button style={styles.button} onClick={handleDecrement}>
-          Decrement
-        </button>
+  render() {
+    const { count } = this.state;
+
+    return (
+      <div style={styles.container}>
+        <h1>Count: {count}</h1>
+        <div>
+          <button style={styles.button} onClick={this.handleIncrement}>
+            Increment
+          </button>
+          <button style={styles.button} onClick={this.handleDecrement}>
+            Decrement
+          </button>
+        </div>
       </div>
-    </div>
-  );
+    );
+  }
 }
 
 const styles = {
